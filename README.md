@@ -1,6 +1,6 @@
-# SkillPath AI
+# EduPath AI
 
-SkillPath AI is a demo career acceleration platform with:
+EduPath AI is a demo career acceleration platform with:
 
 - a Flask backend for skill analysis, mentor chat, project generation, and employer matching
 - a Next.js frontend shell for the onboarding flow and demo dashboards
@@ -12,7 +12,7 @@ For hackathon submission context, see [SUBMISSION.md](./SUBMISSION.md).
 ## Repository Layout
 
 ```text
-skillpath-ai/
+edupath-ai/
 |-- backend/
 |   |-- app.py
 |   `-- Dockerfile
@@ -29,7 +29,7 @@ skillpath-ai/
 |   |-- models/
 |   `-- prompts/
 |-- api/
-|   `-- skillpath_openapi.yaml
+|   `-- edupath_openapi.yaml
 |-- docs/
 |   |-- API_REFERENCE.md
 |   |-- ARCHITECTURE.md
@@ -46,7 +46,7 @@ skillpath-ai/
 ### Backend
 
 ```powershell
-cd r:\SkillPath_AI_GitHub_Package\skillpath-ai
+cd <project-root>
 pip install -r requirements.txt
 python backend\app.py
 ```
@@ -63,7 +63,7 @@ Notes:
 ### Frontend
 
 ```powershell
-cd r:\SkillPath_AI_GitHub_Package\skillpath-ai\frontend
+cd <project-root>\frontend
 npm install
 npm run dev
 ```
@@ -92,7 +92,7 @@ Some platform elements shown in the pitch are roadmap-level ideas and are not fu
 ## Docker Compose
 
 ```powershell
-cd r:\SkillPath_AI_GitHub_Package\skillpath-ai
+cd <project-root>
 docker-compose up --build
 ```
 

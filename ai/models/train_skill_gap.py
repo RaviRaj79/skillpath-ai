@@ -1,5 +1,5 @@
 # ai/models/train_skill_gap.py
-# SkillPath AI — Skill Gap Predictor (ML Model)
+# EduPath AI — Skill Gap Predictor (ML Model)
 # Trains a multi-output regressor to predict skill scores from quiz answers + GitHub signals
 # Dataset: 50K+ anonymised student profiles mapped to recruiter-assessed skill scores
 

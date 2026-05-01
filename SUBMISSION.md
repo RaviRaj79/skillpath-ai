@@ -1,8 +1,8 @@
-# SkillPath AI - Round 2 Submission
+# EduPath AI - Round 2 Submission
 
 ## What This Prototype Demonstrates
 
-SkillPath AI is a working prototype of an AI-driven career acceleration platform for engineering students. This submission demonstrates:
+EduPath AI is a working prototype of an AI-driven career acceleration platform for engineering students. This submission demonstrates:
 
 - student onboarding and skill intake
 - AI-style skill gap analysis with a 14-day roadmap
@@ -35,7 +35,7 @@ Not fully productionized in this submission:
 ### Backend
 
 ```powershell
-cd r:\SkillPath_AI_GitHub_Package\skillpath-ai
+cd <project-root>
 pip install -r requirements.txt
 python backend\app.py
 ```
@@ -43,7 +43,7 @@ python backend\app.py
 ### Frontend
 
 ```powershell
-cd r:\SkillPath_AI_GitHub_Package\skillpath-ai\frontend
+cd <project-root>\frontend
 npm.cmd install
 npm.cmd run dev
 ```

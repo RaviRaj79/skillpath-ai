@@ -1,5 +1,5 @@
 # ai/agents/project_generator.py
-# SkillPath AI — Live Project Generator Agent
+# EduPath AI — Live Project Generator Agent
 # Uses RAG (Pinecone vector search) + Claude to generate employer-validated project specs
 # Projects are NOT toy apps — they're real products mapped to open JD requirements
 
@@ -13,7 +13,7 @@ client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
 # Pinecone setup — stores embeddings of 500+ employer-validated project templates
 try:
     pc = Pinecone(api_key=os.getenv("PINECONE_API_KEY"))
-    index = pc.Index("skillpath-projects")
+    index = pc.Index("edupath-projects")
     PINECONE_AVAILABLE = True
 except Exception:
     PINECONE_AVAILABLE = False
@@ -231,7 +231,7 @@ Return ONLY valid JSON with these exact keys:
         )
         project = json.loads(response.content[0].text)
         project["id"] = f"proj_{abs(hash(project.get('title', 'default'))) % 100000:05d}"
-        project["generated_by"] = "SkillPath AI Project Generator v1"
+        project["generated_by"] = "EduPath AI Project Generator v1"
         return {"success": True, "project": project}
     except json.JSONDecodeError:
         # Fallback to curated project

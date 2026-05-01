@@ -29,7 +29,7 @@ export default function HomePage() {
       <div className="mx-auto max-w-6xl">
         <div className="mb-12 max-w-2xl">
           <div className="mb-3 inline-flex rounded-full border border-[#1E3A70] px-3 py-1 text-xs tracking-[0.2em] text-[#00D4FF]">
-            SKILLPATH AI
+            EDUPATH AI
           </div>
           <h1 className="mb-4 text-5xl font-bold leading-tight">Career acceleration demos, restored into a runnable app shell.</h1>
           <p className="text-base text-[#94A8C0]">

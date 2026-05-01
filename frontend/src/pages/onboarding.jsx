@@ -1,5 +1,5 @@
 // frontend/src/pages/onboarding.jsx
-// SkillPath AI — 8-Minute Adaptive Skill Onboarding
+// EduPath AI — 8-Minute Adaptive Skill Onboarding
 // Collects GitHub username OR walks through quiz, then calls /api/skills/analyse
 
 import { useState } from "react";

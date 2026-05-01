@@ -1,6 +1,6 @@
 # Architecture
 
-SkillPath AI currently ships as a lightweight demo stack:
+EduPath AI currently ships as a lightweight demo stack:
 
 - `backend/app.py`: Flask API with local-development fallbacks for missing model and API keys.
 - `frontend/`: Next.js app shell that renders the original onboarding, copilot, and dashboard demos.

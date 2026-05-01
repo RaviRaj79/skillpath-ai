@@ -1,5 +1,5 @@
 // frontend/src/components/EmployerDashboard.jsx
-// SkillPath AI — Employer Intelligence Dashboard
+// EduPath AI — Employer Intelligence Dashboard
 // Shows verified candidate skill profiles ranked by AI fit score
 
 import { useState } from "react";

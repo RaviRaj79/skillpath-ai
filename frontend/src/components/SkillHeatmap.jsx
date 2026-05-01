@@ -1,5 +1,5 @@
 // frontend/src/components/SkillHeatmap.jsx
-// SkillPath AI — Visual Skill Gap Heatmap
+// EduPath AI — Visual Skill Gap Heatmap
 // Shows student competency vs. target role requirements
 
 import { useState } from "react";

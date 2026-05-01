@@ -1,16 +1,16 @@
 openapi: 3.0.3
 info:
-  title: SkillPath AI API
+  title: EduPath AI API
   version: 1.0.0
   description: |
-    SkillPath AI backend API — powers skill gap analysis, LLM career mentoring,
+    EduPath AI backend API — powers skill gap analysis, LLM career mentoring,
     live project generation, AI evaluation, and employer matching.
   contact:
-    name: SkillPath AI Team
-    email: api@skillpath.ai
+    name: EduPath AI Team
+    email: api@edupath.ai
 
 servers:
-  - url: https://api.skillpath.ai/v1
+  - url: https://api.edupath.ai/v1
     description: Production
   - url: http://localhost:5000
     description: Local development
@@ -36,7 +36,7 @@ paths:
                     example: ok
                   model:
                     type: string
-                    example: SkillPath AI v1.0
+                    example: EduPath AI v1.0
 
   /api/skills/analyse:
     post:

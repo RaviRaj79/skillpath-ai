@@ -1,5 +1,5 @@
 # ai/agents/career_copilot.py
-# SkillPath AI — Career Copilot Agent
+# EduPath AI — Career Copilot Agent
 # Multi-turn LLM mentor powered by Claude API
 # Handles: mock interviews, code review, resume critique, career Q&A
 
@@ -10,7 +10,7 @@ from typing import Optional
 
 client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
 
-MENTOR_SYSTEM_PROMPT = """You are SkillPath AI's Career Copilot — a senior software engineer with 12+ years at top product startups (Razorpay, CRED, Zepto).
+MENTOR_SYSTEM_PROMPT = """You are EduPath AI's Career Copilot — a senior software engineer with 12+ years at top product startups (Razorpay, CRED, Zepto).
 
 Your role is to act as a highly personalised career mentor for engineering graduates targeting SDE-1 roles at Indian product startups.
 

@@ -277,7 +277,7 @@ def generate_portfolio():
                     "keywords": ["backend", "api", "sql", "testing", "python", "flask"],
                     "linkedin_headline": f"{target_role} candidate building production-style projects",
                 },
-                "portfolio_url": f"https://skillpath.ai/p/{username}",
+                    "portfolio_url": f"https://edupath.ai/p/{username}",
                 "source": "fallback",
             }
         )
@@ -308,7 +308,7 @@ Return only JSON."""
             {
                 "success": True,
                 "resume": json.loads(response.content[0].text),
-                "portfolio_url": f"https://skillpath.ai/p/{username}",
+                "portfolio_url": f"https://edupath.ai/p/{username}",
             }
         )
     except Exception as exc:
@@ -320,7 +320,7 @@ def _build_mentor_system_prompt(profile: dict) -> str:
     gaps = profile.get("gaps", ["DSA", "System Design"])
     readiness = profile.get("successRate", 38)
     target = profile.get("targetRole", "SDE-1")
-    return f"""You are SkillPath AI's Career Copilot, a senior engineer mentor.
+    return f"""You are EduPath AI's Career Copilot, a senior engineer mentor.
 
 Student profile:
 - Name: {name}

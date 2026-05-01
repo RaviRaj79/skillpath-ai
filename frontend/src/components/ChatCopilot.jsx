@@ -1,12 +1,12 @@
 // frontend/src/components/ChatCopilot.jsx
-// SkillPath AI — Career Copilot LLM Chat Widget
+// EduPath AI — Career Copilot LLM Chat Widget
 // Connects to /api/copilot endpoint (Claude API backend)
 
 import { useState, useRef, useEffect } from "react";
 
 import { apiUrl } from "../lib/api";
 
-const SYSTEM_CONTEXT = "You are SkillPath AI's Career Copilot — a senior engineer mentor who helps students close skill gaps, prepare for interviews, and land SDE-1 roles. Be concise, technical, encouraging, and specific. Always suggest a concrete next step.";
+const SYSTEM_CONTEXT = "You are EduPath AI's Career Copilot — a senior engineer mentor who helps students close skill gaps, prepare for interviews, and land SDE-1 roles. Be concise, technical, encouraging, and specific. Always suggest a concrete next step.";
 
 const QUICK_ACTIONS = [
   "Analyse my GitHub gaps",
@@ -20,7 +20,7 @@ export default function ChatCopilot({ studentProfile }) {
   const [messages, setMessages] = useState([
     {
       role: "assistant",
-      content: `Hey ${studentProfile?.name || "there"} 👋 I'm your SkillPath Career Copilot.\n\nI've analysed your profile. You're **${studentProfile?.currentLevel || "strong in Java"}** but have gaps in **${studentProfile?.gaps?.join(", ") || "System Design and SQL"}**.\n\nYour estimated interview success rate for SDE-1 roles: **${studentProfile?.successRate || "38%"}** today → **82%** after your 14-day plan.\n\nWhat would you like to work on first?`,
+      content: `Hey ${studentProfile?.name || "there"} 👋 I'm your EduPath Career Copilot.\n\nI've analysed your profile. You're **${studentProfile?.currentLevel || "strong in Java"}** but have gaps in **${studentProfile?.gaps?.join(", ") || "System Design and SQL"}**.\n\nYour estimated interview success rate for SDE-1 roles: **${studentProfile?.successRate || "38%"}** today → **82%** after your 14-day plan.\n\nWhat would you like to work on first?`,
     },
   ]);
   const [input, setInput] = useState("");

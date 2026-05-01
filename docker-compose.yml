@@ -3,25 +3,25 @@ version: "3.9"
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: skillpath_postgres
+    container_name: edupath_postgres
     environment:
-      POSTGRES_DB: skillpath
-      POSTGRES_USER: skillpath
-      POSTGRES_PASSWORD: skillpath_dev_pw
+      POSTGRES_DB: edupath
+      POSTGRES_USER: edupath
+      POSTGRES_PASSWORD: edupath_dev_pw
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./docs/schema.sql:/docker-entrypoint-initdb.d/schema.sql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U skillpath"]
+      test: ["CMD-SHELL", "pg_isready -U edupath"]
       interval: 10s
       timeout: 5s
       retries: 5
 
   redis:
     image: redis:7-alpine
-    container_name: skillpath_redis
+    container_name: edupath_redis
     ports:
       - "6379:6379"
     command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru
@@ -33,9 +33,9 @@ services:
 
   neo4j:
     image: neo4j:5.18-community
-    container_name: skillpath_neo4j
+    container_name: edupath_neo4j
     environment:
-      NEO4J_AUTH: neo4j/skillpath_dev_pw
+      NEO4J_AUTH: neo4j/edupath_dev_pw
       NEO4J_PLUGINS: '["apoc"]'
     ports:
       - "7474:7474"
@@ -45,16 +45,16 @@ services:
 
   n8n:
     image: n8nio/n8n:latest
-    container_name: skillpath_n8n
+    container_name: edupath_n8n
     environment:
       N8N_BASIC_AUTH_ACTIVE: "true"
       N8N_BASIC_AUTH_USER: admin
-      N8N_BASIC_AUTH_PASSWORD: skillpath_dev
+      N8N_BASIC_AUTH_PASSWORD: edupath_dev
       DB_TYPE: postgresdb
       DB_POSTGRESDB_HOST: postgres
       DB_POSTGRESDB_DATABASE: n8n
-      DB_POSTGRESDB_USER: skillpath
-      DB_POSTGRESDB_PASSWORD: skillpath_dev_pw
+      DB_POSTGRESDB_USER: edupath
+      DB_POSTGRESDB_PASSWORD: edupath_dev_pw
       WEBHOOK_URL: http://localhost:5678
     ports:
       - "5678:5678"
@@ -68,15 +68,15 @@ services:
     build:
       context: .
       dockerfile: backend/Dockerfile
-    container_name: skillpath_backend
+    container_name: edupath_backend
     environment:
       FLASK_ENV: development
       FLASK_DEBUG: "1"
-      DATABASE_URL: postgresql://skillpath:skillpath_dev_pw@postgres:5432/skillpath
+      DATABASE_URL: postgresql://edupath:edupath_dev_pw@postgres:5432/edupath
       REDIS_URL: redis://redis:6379/0
       NEO4J_URI: bolt://neo4j:7687
       NEO4J_USER: neo4j
-      NEO4J_PASSWORD: skillpath_dev_pw
+      NEO4J_PASSWORD: edupath_dev_pw
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       PINECONE_API_KEY: ${PINECONE_API_KEY:-}
