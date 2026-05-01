@@ -1,0 +1,302 @@
+openapi: 3.0.3
+info:
+  title: SkillPath AI API
+  version: 1.0.0
+  description: |
+    SkillPath AI backend API — powers skill gap analysis, LLM career mentoring,
+    live project generation, AI evaluation, and employer matching.
+  contact:
+    name: SkillPath AI Team
+    email: api@skillpath.ai
+
+servers:
+  - url: https://api.skillpath.ai/v1
+    description: Production
+  - url: http://localhost:5000
+    description: Local development
+
+security:
+  - BearerAuth: []
+
+paths:
+  /health:
+    get:
+      summary: Health check
+      security: []
+      responses:
+        "200":
+          description: API is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  model:
+                    type: string
+                    example: SkillPath AI v1.0
+
+  /api/skills/analyse:
+    post:
+      summary: Analyse student skill gaps
+      description: |
+        Accepts GitHub username or quiz answers. Returns a skill gap map,
+        interview readiness score, personalised roadmap, and recommended projects.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                github_username:
+                  type: string
+                  example: arjun-mehta-dev
+                quiz_answers:
+                  type: object
+                  properties:
+                    quiz_dsa:           { type: integer, minimum: 0, maximum: 100 }
+                    quiz_sql:           { type: integer, minimum: 0, maximum: 100 }
+                    quiz_system_design: { type: integer, minimum: 0, maximum: 100 }
+                    quiz_api_design:    { type: integer, minimum: 0, maximum: 100 }
+                target_role:
+                  type: string
+                  example: SDE-1
+      responses:
+        "200":
+          description: Skill analysis complete
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:         { type: boolean }
+                  gap_map:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        skill:    { type: string }
+                        current:  { type: integer }
+                        required: { type: integer }
+                        gap:      { type: integer }
+                  interview_readiness:
+                    type: integer
+                    description: Percentage score (0–100)
+                  roadmap:
+                    type: object
+                    properties:
+                      days_1_5:   { type: string }
+                      days_6_10:  { type: string }
+                      days_11_14: { type: string }
+                  recommended_projects:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Project'
+
+  /api/copilot:
+    post:
+      summary: Career Copilot — LLM mentor chat
+      description: |
+        Stateless LLM endpoint. Pass full conversation history + student profile.
+        Powered by Claude API. Returns mentor reply.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [messages]
+              properties:
+                messages:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      role:    { type: string, enum: [user, assistant] }
+                      content: { type: string }
+                studentProfile:
+                  $ref: '#/components/schemas/StudentProfile'
+                mode:
+                  type: string
+                  enum: [general, mock_interview, code_review, resume]
+                  default: general
+      responses:
+        "200":
+          description: Mentor reply
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  reply:   { type: string }
+
+  /api/projects/generate:
+    post:
+      summary: Generate a live project spec
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                gap_skills:
+                  type: array
+                  items: { type: string }
+                  example: ["System Design", "SQL"]
+                current_level:
+                  type: string
+                  enum: [beginner, intermediate, advanced]
+                target_role:  { type: string, example: SDE-1 }
+                tech_stack:
+                  type: array
+                  items: { type: string }
+                  example: ["Java", "Spring Boot", "PostgreSQL"]
+                target_company: { type: string, example: Razorpay }
+      responses:
+        "200":
+          description: Project spec generated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  project:
+                    $ref: '#/components/schemas/Project'
+
+  /api/projects/evaluate:
+    post:
+      summary: AI evaluation of a project submission
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [github_url, project_id]
+              properties:
+                github_url:  { type: string, example: "https://github.com/user/url-shortener" }
+                project_id:  { type: string }
+                evaluation_criteria:
+                  type: array
+                  items: { type: string }
+      responses:
+        "200":
+          description: Evaluation complete
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  evaluation:
+                    type: object
+                    properties:
+                      overall_score: { type: integer }
+                      verdict:       { type: string }
+                      strengths:     { type: array, items: { type: string } }
+                      improvements:  { type: array, items: { type: string } }
+                      xp_earned:     { type: integer }
+                      passed:        { type: boolean }
+
+  /api/employer/match:
+    post:
+      summary: Match student to employer roles
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                skills:      { type: object }
+                target_role: { type: string }
+                location:    { type: string }
+      responses:
+        "200":
+          description: Employer matches
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  matches:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        company:    { type: string }
+                        role:       { type: string }
+                        package:    { type: string }
+                        fit_score:  { type: integer }
+                        gap_skills: { type: array, items: { type: string } }
+
+  /api/portfolio/generate:
+    post:
+      summary: Generate ATS resume + portfolio site
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                student:     { $ref: '#/components/schemas/StudentProfile' }
+                projects:    { type: array, items: { $ref: '#/components/schemas/Project' } }
+                target_role: { type: string }
+      responses:
+        "200":
+          description: Resume and portfolio URL
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  resume:
+                    type: object
+                    properties:
+                      summary:             { type: string }
+                      experience_bullets:  { type: array, items: { type: string } }
+                      skills_section:      { type: array, items: { type: string } }
+                      keywords:            { type: array, items: { type: string } }
+                      linkedin_headline:   { type: string }
+                  portfolio_url: { type: string }
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    StudentProfile:
+      type: object
+      properties:
+        name:         { type: string }
+        targetRole:   { type: string }
+        gaps:         { type: array, items: { type: string } }
+        successRate:  { type: integer }
+        daysLeft:     { type: integer }
+
+    Project:
+      type: object
+      properties:
+        id:                   { type: string }
+        title:                { type: string }
+        description:          { type: string }
+        learning_goals:       { type: array, items: { type: string } }
+        tech_stack:           { type: array, items: { type: string } }
+        features:             { type: array, items: { type: string } }
+        evaluation_criteria:  { type: array, items: { type: string } }
+        estimated_days:       { type: integer }
+        difficulty:           { type: string, enum: [Beginner, Intermediate, Advanced] }
+        employer_relevance:   { type: array, items: { type: string } }
